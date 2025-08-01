@@ -1,0 +1,16 @@
+﻿@page "/chitiet/{id:int}"
+@model Razor_08.Pages_Blog.DetailsModel
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>@Html.DisplayFor(model => model.Article.Title)</h1>
+<p>@Html.DisplayFor(model => model.Article.Created)</p>
+<hr />
+    @Html.Raw(Model.Article.Content)
+    <hr />
+<div>
+    <a asp-page="./Edit" asp-route-id="@Model.Article.Id">Sửa</a> |
+    <a asp-page="./Index">Quay lại</a>
+</div>
